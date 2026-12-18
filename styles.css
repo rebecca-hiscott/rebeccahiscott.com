@@ -81,7 +81,7 @@ nav, .author, .credit { color: var(--mist); font: 400 0.875rem / 1.5 var(--label
 #hero { display: grid; }
 .hero-text { padding: 2.75rem var(--margin) 0; }
 h1 { margin: 0 0 0.4em -0.03em; font-size: clamp(2.5rem, 12.6vw, 4rem); line-height: 1; }
-.hero-text p { max-width: 24em; color: var(--mist); }
+.hero-text p { max-width: 25em; color: var(--mist); text-wrap: balance; }
 
 .hero-photo { position: relative; order: -1; width: 100%; max-height: 70vh; aspect-ratio: 6 / 5; }
 .hero-photo img {
@@ -95,6 +95,7 @@ h1 { margin: 0 0 0.4em -0.03em; font-size: clamp(2.5rem, 12.6vw, 4rem); line-hei
 /* Editing and Writing */
 #editing, #writing { display: grid; gap: 2.25rem 0; padding: var(--section) var(--margin); }
 .section-head p { margin-top: 0.875rem; color: var(--soft); text-wrap: balance; }
+#editing h2 { margin-left: -0.03em; } /* lines the E up with the text below */
 .books, .publications { border-top: 1px solid var(--rule); }
 
 .books li {
@@ -144,6 +145,11 @@ footer a { text-decoration: underline; text-decoration-color: #77795a; text-deco
 .social { display: flex; flex-wrap: wrap; gap: 0 0.8em; font: 400 1.375rem / 1.5 var(--display); }
 .social span { color: var(--gold); font-style: italic; }
 
+/* Very small phones: keeps the Editing blurb to two lines */
+@media (max-width: 22em) {
+    .section-head p { font-size: 1.0625rem; }
+}
+
 /* Tablets and up */
 @media (min-width: 42em) {
     #hero { grid-template-columns: 1fr 1fr; min-height: min(100vh, 72vw, 60rem); }
@@ -165,9 +171,13 @@ footer a { text-decoration: underline; text-decoration-color: #77795a; text-deco
 }
 
 /* Laptops and up: headings move into the margin */
-@media (min-width: 68em) {
+@media (min-width: 78em) {
     #editing, #writing { grid-template-columns: 1fr 2fr; }
     .section-head { padding-right: var(--gutter); }
+
+    /* Fits the blurb on one line, and lines the books up with the photo */
+    #editing { grid-template-columns: 1fr 1fr; }
+    #editing .section-head { padding-right: 1rem; }
 
     .publication { grid-template-columns: 15rem 1fr; }
     #about { grid-template-columns: calc(100% / 3 + 15rem) 1fr; } /* lines up with the article titles */
