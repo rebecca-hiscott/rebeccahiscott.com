@@ -96,7 +96,6 @@ h1 { margin: 0 0 0.4em -0.03em; font-size: clamp(2.5rem, 12.6vw, 4rem); line-hei
 #editing, #writing { display: grid; gap: 2.25rem 0; padding: var(--section) var(--margin); }
 .section-head p { margin-top: 0.875rem; color: var(--soft); text-wrap: balance; }
 #editing h2 { margin-left: -0.03em; } /* lines the E up with the text below */
-#editing .section-head p { max-width: 11em; } /* three even lines */
 .books, .publications { border-top: 1px solid var(--rule); }
 
 .books li {
@@ -146,8 +145,9 @@ footer a { text-decoration: underline; text-decoration-color: #77795a; text-deco
 .social { display: flex; flex-wrap: wrap; gap: 0 0.8em; font: 400 1.375rem / 1.5 var(--display); }
 .social span { color: var(--gold); font-style: italic; }
 
-@media (min-width: 36em) {
-    #editing .section-head p { max-width: none; } /* fits on one line */
+/* Very small phones: keeps the Editing blurb to two lines */
+@media (max-width: 22em) {
+    .section-head p { font-size: 1.0625rem; }
 }
 
 /* Tablets and up */
@@ -171,10 +171,13 @@ footer a { text-decoration: underline; text-decoration-color: #77795a; text-deco
 }
 
 /* Laptops and up: headings move into the margin */
-@media (min-width: 68em) {
+@media (min-width: 78em) {
     #editing, #writing { grid-template-columns: 1fr 2fr; }
     .section-head { padding-right: var(--gutter); }
-    #editing .section-head p { max-width: 11em; }
+
+    /* Fits the blurb on one line, and lines the books up with the photo */
+    #editing { grid-template-columns: 1fr 1fr; }
+    #editing .section-head { padding-right: 1rem; }
 
     .publication { grid-template-columns: 15rem 1fr; }
     #about { grid-template-columns: calc(100% / 3 + 15rem) 1fr; } /* lines up with the article titles */
